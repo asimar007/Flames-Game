@@ -3,20 +3,28 @@ import InputForm from "./components/InputForm";
 import GameSteps from "./components/GameSteps";
 import { LetterKey } from "./components/DemoPreview";
 import { useFlamesGame } from "./hooks/useFlamesGame";
+import { usePageTurn } from "./hooks/usePageTurn";
 
 export default function App() {
-  const game = useFlamesGame();
+  const { workspaceRef, turnPage, turning } = usePageTurn();
+  const game = useFlamesGame(turning);
 
   return (
     <main className="desk">
-      <div className="workspace">
+      <div className="workspace" ref={workspaceRef} inert={turning}>
         <aside className="sticky-note" aria-label="What FLAMES stands for">
           <LetterKey />
         </aside>
         <div className="clips" aria-hidden="true" />
         <div className="pencil" aria-hidden="true" />
-        <NotebookPage showSave={game.phase === "result"} crushName={game.name2.trim()} onReset={game.resetGame}>
-          {game.phase === "input" && <InputForm {...game} onSubmit={game.startGame} />}
+        <NotebookPage
+          showSave={game.phase === "result"}
+          crushName={game.name2.trim()}
+          onReset={() => turnPage(game.resetGame)}
+        >
+          {game.phase === "input" && (
+            <InputForm {...game} onSubmit={() => turnPage(game.startGame)} />
+          )}
           {game.phase !== "input" && game.matchData && (
             <GameSteps
               {...game}

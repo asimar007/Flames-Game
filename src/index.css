@@ -142,6 +142,8 @@ button:active:not(:disabled) { translate: 0 2px; }
 
 .binding {
   position: absolute;
+  z-index: 2;
+  pointer-events: none;
   inset: 4% auto 4% 21px;
   display: flex;
   flex-direction: column;
@@ -456,4 +458,32 @@ footer svg { width: 1em; }
   .guide .letter-key { font-size: 18px; }
   .guide .letter-key dt { width: 16px; }
   .save .calculate { padding-inline: 10px; }
+}
+
+/* The spiral stays attached to the book as the top sheet rolls over it. */
+.page-turn, .turn-sheet, .turn-sheet .notebook {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 12px 12px 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-turn { z-index: 1; }
+.turn-sheet .notebook { min-height: 0; box-shadow: none; transform-origin: 0 0; }
+.turn-sheet .notebook * { animation: none; transition: none; }
+.turn-sheet .turn-back {
+  box-shadow: inset -2px 0 6px #917f5426, -1px 5px 14px #382e2566, -2px 12px 38px #382e2540;
+}
+.turn-back > * { opacity: .075; }
+.turn-shading {
+  position: absolute;
+  width: 44%;
+  height: 300%;
+  left: -22%;
+  top: -150%;
+  transform-origin: 50% 50%;
+  background: linear-gradient(to right,
+    transparent, #b3935b18 12%, #fffef7a6 31%, #fffefaad 37%,
+    #d7ccad40 44%, #65564270 49.7%, #fffcf2 50%,
+    #332a2194 50.4%, #4c40374d 55%, #41372918 73%, transparent);
 }

@@ -12,7 +12,7 @@ import { FLAMES, type ResultLetter } from "../constants";
 export type Phase = "input" | "matching" | "counting" | "eliminating" | "result";
 
 // Drives the game phases: input, matching, counting, eliminating, result.
-export function useFlamesGame() {
+export function useFlamesGame(turning = false) {
   const [name1, setName1] = useState("");
   const [name2, setName2] = useState("");
   const [phase, setPhase] = useState<Phase>("input");
@@ -54,7 +54,7 @@ export function useFlamesGame() {
 
   // Reveal matched letter pairs one by one.
   useEffect(() => {
-    if (phase !== "matching" || !matchData) return;
+    if (turning || phase !== "matching" || !matchData) return;
     let cancelled = false;
     const total = matchData.cancelledA.size;
 
@@ -80,7 +80,7 @@ export function useFlamesGame() {
     }
     t = setTimeout(next, 400);
     return () => { cancelled = true; clearTimeout(t); };
-  }, [phase, matchData]);
+  }, [turning, phase, matchData]);
 
   // Hold on the remaining count, then set up the elimination.
   useEffect(() => {
