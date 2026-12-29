@@ -59,6 +59,7 @@ export default function App() {
             {...game}
             name1={game.name1.trim()}
             name2={game.name2.trim()}
+            matchData={game.matchData}
             onReset={game.resetGame}
           />
         )}

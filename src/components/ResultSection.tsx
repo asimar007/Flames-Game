@@ -1,9 +1,17 @@
 import { useEffect } from "react";
-import { RESULTS } from "../constants";
+import { RESULTS, type ResultLetter } from "../constants";
 import { fireConfetti } from "../utils/confetti";
 import { globalAudio } from "../utils/audio";
 
-export default function ResultSection({ letter, name1, name2 }) {
+export default function ResultSection({
+  letter,
+  name1,
+  name2,
+}: {
+  letter: ResultLetter;
+  name1: string;
+  name2: string;
+}) {
   useEffect(() => {
     if (globalAudio) {
       globalAudio.src = `/Audio/${letter}.mp3`;

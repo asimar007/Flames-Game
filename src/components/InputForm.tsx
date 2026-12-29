@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import DemoPreview from "./DemoPreview";
 
 // The two name fields plus the Calculate button.
@@ -8,12 +9,19 @@ export default function InputForm({
   setName2,
   canPlay,
   onSubmit,
+}: {
+  name1: string;
+  name2: string;
+  setName1: (v: string) => void;
+  setName2: (v: string) => void;
+  canPlay: boolean;
+  onSubmit: () => void;
 }) {
-  const handleKeyDown = (e) => {
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && canPlay) onSubmit();
   };
 
-  const fields = [
+  const fields: [string, string, string, (v: string) => void, boolean][] = [
     ["Your Name", "Enter your name", name1, setName1, true],
     ["Crush's Name", "Enter crush's name", name2, setName2, false],
   ];

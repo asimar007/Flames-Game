@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getMatchedPairs, getFlamesElimination } from "../utils/flamesLogic";
+import { getMatchedPairs, getFlamesElimination, type MatchData } from "../utils/flamesLogic";
 import {
   unlockAudio,
   preloadAudio,
@@ -7,20 +7,22 @@ import {
   playTick,
   playEliminate,
 } from "../utils/audio";
-import { FLAMES } from "../constants";
+import { FLAMES, type ResultLetter } from "../constants";
+
+export type Phase = "input" | "matching" | "counting" | "eliminating" | "result";
 
 // Drives the game phases: input, matching, counting, eliminating, result.
 export function useFlamesGame() {
   const [name1, setName1] = useState("");
   const [name2, setName2] = useState("");
-  const [phase, setPhase] = useState("input");
-  const [matchData, setMatchData] = useState(null);
+  const [phase, setPhase] = useState<Phase>("input");
+  const [matchData, setMatchData] = useState<MatchData | null>(null);
   const [matchRevealIdx, setMatchRevealIdx] = useState(-1);
-  const [elimOrder, setElimOrder] = useState([]);
+  const [elimOrder, setElimOrder] = useState<number[]>([]);
   const [elimRevealIdx, setElimRevealIdx] = useState(-1);
   const [elimHighlight, setElimHighlight] = useState(-1);
   const [finalIdx, setFinalIdx] = useState(-1);
-  const [resultLetter, setResultLetter] = useState(null);
+  const [resultLetter, setResultLetter] = useState<ResultLetter | null>(null);
 
   const canPlay = name1.trim().length > 0 && name2.trim().length > 0;
 
@@ -66,7 +68,7 @@ export function useFlamesGame() {
     // Two sub-steps per pair: cross the name1 letter, then the name2 letter.
     const totalSteps = total * 2;
     let idx = 0;
-    let t;
+    let t: ReturnType<typeof setTimeout>;
     function next() {
       if (cancelled) return;
       if (idx >= totalSteps) {
@@ -84,7 +86,7 @@ export function useFlamesGame() {
 
   // Hold on the remaining count, then set up the elimination.
   useEffect(() => {
-    if (phase !== "counting") return;
+    if (phase !== "counting" || !matchData) return;
     let cancelled = false;
     const t = setTimeout(() => {
       if (cancelled) return;
@@ -92,8 +94,9 @@ export function useFlamesGame() {
       const { order, finalIdx: fi } = getFlamesElimination(remaining);
       setElimOrder(order);
       setFinalIdx(fi);
-      setResultLetter(FLAMES[fi]);
-      preloadAudio(FLAMES[fi]);
+      const letter = FLAMES[fi] as ResultLetter;
+      setResultLetter(letter);
+      preloadAudio(letter);
       setElimRevealIdx(-1);
       setPhase("eliminating");
     }, 1600);
@@ -102,13 +105,13 @@ export function useFlamesGame() {
 
   // Animate the FLAMES elimination: count off, strike, repeat.
   useEffect(() => {
-    if (phase !== "eliminating") return;
+    if (phase !== "eliminating" || !matchData) return;
     let cancelled = false;
     const remaining = matchData.remainingCount;
     let elimStep = 0;
     let alive = [0, 1, 2, 3, 4, 5];
     let countIdx = 0;
-    let t;
+    let t: ReturnType<typeof setTimeout>;
 
     function eliminateNext() {
       if (cancelled) return;

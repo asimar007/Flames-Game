@@ -1,6 +1,6 @@
-// Run: node src/utils/flamesLogic.test.js
+// Run: bun run test (Node strips the types natively)
 import assert from "node:assert/strict";
-import { getMatchedPairs, getFlamesElimination } from "./flamesLogic.js";
+import { getMatchedPairs, getFlamesElimination } from "./flamesLogic.ts";
 
 // Case folding + non-letter stripping
 const m = getMatchedPairs("Romeo", "juliet!");

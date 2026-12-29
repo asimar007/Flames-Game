@@ -1,7 +1,16 @@
 export const FLAMES = "FLAMES";
 
 // One entry per FLAMES letter.
-export const RESULTS = {
+export interface Result {
+  name: string;
+  emoji: string | null;
+  positive: boolean;
+  confetti: string[];
+}
+
+export type ResultLetter = "F" | "L" | "A" | "M" | "E" | "S";
+
+export const RESULTS: Record<ResultLetter, Result> = {
   F: { name: "Friends", emoji: ":)", positive: false, confetti: ["👫", "🤝", "😄", "🎉", "🫂"] },
   L: { name: "Love", emoji: "♡ ♡ ♡", positive: true, confetti: ["❤️", "💕", "💘", "💝", "😍"] },
   A: { name: "Affection", emoji: "♡ ♡ ♡", positive: true, confetti: ["🥰", "💗", "🌸", "💞", "😘"] },

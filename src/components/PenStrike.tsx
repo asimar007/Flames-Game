@@ -1,5 +1,5 @@
 // Animated red pen strike drawn over a letter.
-export default function PenStrike({ width = 4, height = 12 }) {
+export default function PenStrike({ width = 4, height = 12 }: { width?: number; height?: number }) {
   return (
     <svg
       className="absolute overflow-visible"

@@ -1,4 +1,5 @@
 import { FLAMES } from "../constants";
+import type { Phase } from "../hooks/useFlamesGame";
 
 // The six FLAMES letters: highlights the counting position, circles the survivor.
 export default function FlamesRow({
@@ -6,6 +7,11 @@ export default function FlamesRow({
   currentHighlight,
   finalIdx,
   phase,
+}: {
+  eliminatedSet: Set<number>;
+  currentHighlight: number;
+  finalIdx: number;
+  phase: Phase;
 }) {
   return (
     <div className="inline-flex gap-1 py-1 ml-4">

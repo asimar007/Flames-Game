@@ -1,10 +1,19 @@
 // Cancel each shared letter once, returning the cancelled indices and what's left.
-export function getMatchedPairs(n1, n2) {
+export interface MatchData {
+  pairs: { ai: number; bj: number; letter: string }[];
+  cancelledA: Set<number>;
+  cancelledB: Set<number>;
+  lettersA: string[];
+  lettersB: string[];
+  remainingCount: number;
+}
+
+export function getMatchedPairs(n1: string, n2: string): MatchData {
   const a = [...n1.toUpperCase().replace(/[^A-Z]/g, "")];
   const b = [...n2.toUpperCase().replace(/[^A-Z]/g, "")];
-  const cancelledA = new Set();
-  const cancelledB = new Set();
-  const pairs = [];
+  const cancelledA = new Set<number>();
+  const cancelledB = new Set<number>();
+  const pairs: MatchData["pairs"] = [];
 
   for (let i = 0; i < a.length; i++) {
     for (let j = 0; j < b.length; j++) {
@@ -31,13 +40,13 @@ export function getMatchedPairs(n1, n2) {
 }
 
 // Josephus walk over FLAMES: count off `count` letters, strike one, repeat until one survives.
-export function getFlamesElimination(count) {
+export function getFlamesElimination(count: number): { order: number[]; finalIdx: number } {
   // count === 0 would make the modulo go negative, so use a fixed order.
   if (count === 0) return { order: [0, 2, 4, 1, 3], finalIdx: 5 };
 
-  let letters = [0, 1, 2, 3, 4, 5];
+  const letters = [0, 1, 2, 3, 4, 5];
   let idx = 0;
-  const order = [];
+  const order: number[] = [];
 
   while (letters.length > 1) {
     idx = (idx + count - 1) % letters.length;

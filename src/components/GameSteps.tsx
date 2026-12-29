@@ -1,3 +1,7 @@
+import type { ReactNode } from "react";
+import type { Phase } from "../hooks/useFlamesGame";
+import type { MatchData } from "../utils/flamesLogic";
+import type { ResultLetter } from "../constants";
 import NameRow from "./NameRow";
 import FlamesRow from "./FlamesRow";
 import ResultSection from "./ResultSection";
@@ -11,7 +15,7 @@ function Divider() {
   );
 }
 
-function StepLabel({ children }) {
+function StepLabel({ children }: { children: ReactNode }) {
   return (
     <p
       className="mb-1 pl-4 font-medium"
@@ -37,6 +41,17 @@ export default function GameSteps({
   finalIdx,
   resultLetter,
   onReset,
+}: {
+  phase: Phase;
+  matchData: MatchData;
+  matchRevealIdx: number;
+  name1: string;
+  name2: string;
+  elimHighlight: number;
+  eliminatedSet: Set<number>;
+  finalIdx: number;
+  resultLetter: ResultLetter | null;
+  onReset: () => void;
 }) {
   const showCount =
     phase === "counting" || phase === "eliminating" || phase === "result";

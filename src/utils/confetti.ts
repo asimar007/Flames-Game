@@ -1,14 +1,14 @@
 import confetti from "canvas-confetti";
-import { RESULTS } from "../constants";
+import { RESULTS, type ResultLetter } from "../constants";
 
-export function fireConfetti(letter) {
+export function fireConfetti(letter: ResultLetter) {
   const emojis = RESULTS[letter]?.confetti;
   if (!emojis) return;
 
   const scalar = 2;
   // Safari chokes on many emoji particles, so mix cheap shapes in to look full.
   const emojiShapes = emojis.map((text) => confetti.shapeFromText({ text, scalar }));
-  const shapes = [...emojiShapes, 'circle', 'square'];
+  const shapes: confetti.Shape[] = [...emojiShapes, 'circle', 'square'];
 
   const end = Date.now() + 3000;
 

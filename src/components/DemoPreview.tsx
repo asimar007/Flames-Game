@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import NameRow from "./NameRow";
 import FlamesRow from "./FlamesRow";
 
@@ -6,7 +7,7 @@ const ink = "var(--color-ink)";
 const red = "var(--color-red)";
 const muted = "var(--color-muted)";
 
-const stepLabel = { fontFamily: font, fontSize: 12, color: muted, marginBottom: 4 };
+const stepLabel: CSSProperties = { fontFamily: font, fontSize: 12, color: muted, marginBottom: 4 };
 
 // Sample output card. Uses the real NameRow/FlamesRow so it can't drift from the game.
 export default function DemoPreview() {
@@ -22,7 +23,7 @@ export default function DemoPreview() {
         "--fs-name": "21px",
         "--fs-flames": "21px",
         "--fs-flames-final": "21px",
-      }}
+      } as CSSProperties}
     >
       {/* Header */}
       <p

@@ -1,7 +1,17 @@
 import PenStrike from "./PenStrike";
 
 // Renders a name letter by letter, striking cancelled letters as they reveal.
-export default function NameRow({ letters, cancelled, revealedUpTo, nameIndex = 0 }) {
+export default function NameRow({
+  letters,
+  cancelled,
+  revealedUpTo,
+  nameIndex = 0,
+}: {
+  letters: string[];
+  cancelled: Set<number>;
+  revealedUpTo: number;
+  nameIndex?: number;
+}) {
   return (
     <div className="mb-1.5 pl-4">
       <div className="inline-flex gap-3 flex-wrap items-baseline">

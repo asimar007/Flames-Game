@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { toPng } from "html-to-image";
 import { setMuted } from "../utils/audio";
 
@@ -9,8 +9,14 @@ export default function NotebookPage({
   crushName = "",
   isMuted = false,
   setIsMuted = () => {},
+}: {
+  children: ReactNode;
+  showSave?: boolean;
+  crushName?: string;
+  isMuted?: boolean;
+  setIsMuted?: (muted: boolean) => void;
 }) {
-  const notebookRef = useRef(null);
+  const notebookRef = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
 
   const toggleMute = () => {
@@ -37,7 +43,7 @@ export default function NotebookPage({
     } catch (err) {
       console.error("Failed to save image", err);
     } finally {
-      notebookRef.current.classList.remove("is-capturing");
+      notebookRef.current?.classList.remove("is-capturing");
       setSaving(false);
     }
   }
