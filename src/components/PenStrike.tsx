@@ -21,7 +21,7 @@ export default function PenStrike({ width = 4, height = 12 }: { width?: number; 
         strokeWidth="1.8"
         strokeLinecap="round"
         className="animate-[penStrike_0.25s_ease-out_forwards]"
-        style={{ strokeDasharray: 30, strokeDashoffset: 0 }}
+        style={{ strokeDasharray: 40, strokeDashoffset: 0 }}
       />
     </svg>
   );

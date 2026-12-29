@@ -44,7 +44,7 @@ body {
 }
 
 @keyframes penStrike {
-  from { stroke-dashoffset: 30; }
+  from { stroke-dashoffset: 40; }
   to { stroke-dashoffset: 0; }
 }
 @keyframes penCircle {

@@ -1,5 +1,6 @@
 import { FLAMES } from "../constants";
 import type { Phase } from "../hooks/useFlamesGame";
+import PenStrike from "./PenStrike";
 
 // The six FLAMES letters: highlights the counting position, circles the survivor.
 export default function FlamesRow({
@@ -39,31 +40,7 @@ export default function FlamesRow({
           >
             {ch}
 
-            {isEliminated && (
-              <svg
-                className="absolute overflow-visible"
-                style={{
-                  left: -3,
-                  right: -3,
-                  top: "50%",
-                  width: "calc(100% + 6px)",
-                  height: 14,
-                  transform: "translateY(-50%)",
-                }}
-              >
-                <line
-                  x1="0"
-                  y1="7"
-                  x2="100%"
-                  y2="6"
-                  stroke="#c83232"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  className="animate-[penStrike_0.25s_ease-out_forwards]"
-                  style={{ strokeDasharray: 40, strokeDashoffset: 0 }}
-                />
-              </svg>
-            )}
+            {isEliminated && <PenStrike width={6} height={14} />}
 
             {isFinal && (
               <svg
