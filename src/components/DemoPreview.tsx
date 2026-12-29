@@ -39,7 +39,7 @@ function Example() {
 }
 
 export default function DemoPreview() {
-  const [view, setView] = useState<"rules" | "example" | "key">("rules");
+  const [view, setView] = useState<"rules" | "example" | "key">("example");
 
   return (
     <section className="guide" aria-labelledby="guide-title">
@@ -59,7 +59,7 @@ export default function DemoPreview() {
       </div>
       <div className="guide-links">
         <button onClick={() => setView(view === "rules" ? "example" : "rules")}>
-          {view === "rules" ? "See example" : "Back to rules"} <Arrow />
+          {view === "rules" ? "See example" : "How to play"} <Arrow />
         </button>
         <button className="key-toggle" onClick={() => setView(view === "key" ? "example" : "key")}>
           {view === "key" ? "See example" : "Letter meanings"}
