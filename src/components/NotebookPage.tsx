@@ -1,5 +1,4 @@
 import { useRef, useState, type ReactNode } from "react";
-import { toPng } from "html-to-image";
 import { setMuted } from "../utils/audio";
 
 // The ruled-paper container: binding holes, margin line, date stamp, save button.
@@ -30,8 +29,10 @@ export default function NotebookPage({
     setSaving(true);
     notebookRef.current.classList.add("is-capturing");
     try {
-      await document.fonts.ready; // fonts must load before they can be embedded
+      // Loaded on click: html-to-image v2 is ~300 kB.
+      const { toPng } = await import("html-to-image");
       const dataUrl = await toPng(notebookRef.current, {
+        waitForFonts: true, // fonts must load before they can be embedded
         pixelRatio: 2,
         backgroundColor: "#fdf6e3",
         fetchRequestInit: { cache: "no-cache" },
