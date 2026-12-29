@@ -109,7 +109,7 @@ export function useFlamesGame() {
     let cancelled = false;
     const remaining = matchData.remainingCount;
     let elimStep = 0;
-    let alive = [0, 1, 2, 3, 4, 5];
+    const alive = [0, 1, 2, 3, 4, 5];
     let countIdx = 0;
     let t: ReturnType<typeof setTimeout>;
 
@@ -124,13 +124,14 @@ export function useFlamesGame() {
       function countTick() {
         if (cancelled) return;
         if (subCount >= remaining) {
-          const target = alive[countIdx % alive.length];
+          // Strike what the tested logic picked; the next count starts in its slot.
+          const p = alive.indexOf(elimOrder[elimStep]);
           setElimRevealIdx(elimStep);
           playEliminate();
           setElimHighlight(-1);
-          alive = alive.filter((x) => x !== target);
+          alive.splice(p, 1);
           elimStep++;
-          if (alive.length > 0) countIdx = countIdx % alive.length;
+          countIdx = alive.length ? p % alive.length : 0;
           t = setTimeout(eliminateNext, 450);
           return;
         }
