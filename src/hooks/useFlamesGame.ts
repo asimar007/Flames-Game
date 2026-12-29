@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getMatchedPairs, getFlamesElimination, type MatchData } from "../utils/flamesLogic";
+import { getMatchedPairs, getFlamesElimination, toLetters, type MatchData } from "../utils/flamesLogic";
 import {
   unlockAudio,
   preloadAudio,
@@ -24,7 +24,7 @@ export function useFlamesGame() {
   const [finalIdx, setFinalIdx] = useState(-1);
   const [resultLetter, setResultLetter] = useState<ResultLetter | null>(null);
 
-  const canPlay = name1.trim().length > 0 && name2.trim().length > 0;
+  const canPlay = toLetters(name1).length > 0 && toLetters(name2).length > 0;
 
   const eliminatedSet = new Set(
     elimRevealIdx >= 0 ? elimOrder.slice(0, elimRevealIdx + 1) : [],
@@ -46,10 +46,8 @@ export function useFlamesGame() {
 
   const startGame = () => {
     unlockAudio();
-    const a = name1.trim();
-    const b = name2.trim();
-    if (!a || !b) return;
-    setMatchData(getMatchedPairs(a, b));
+    if (!canPlay) return;
+    setMatchData(getMatchedPairs(name1, name2));
     setMatchRevealIdx(-1);
     setPhase("matching");
   };

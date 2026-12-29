@@ -1,6 +1,6 @@
 // Run: bun run test (Node strips the types natively)
 import assert from "node:assert/strict";
-import { getMatchedPairs, getFlamesElimination } from "./flamesLogic.ts";
+import { getMatchedPairs, getFlamesElimination, toLetters } from "./flamesLogic.ts";
 
 // Case folding + non-letter stripping
 const m = getMatchedPairs("Romeo", "juliet!");
@@ -29,5 +29,10 @@ const zero = getFlamesElimination(0);
 assert.equal(zero.order.length, 5);
 assert.ok(!zero.order.includes(zero.finalIdx));
 assert.equal(getMatchedPairs("listen", "silent").remainingCount, 0);
+
+// Accents fold to plain letters; names with no letters give nothing to count
+assert.deepEqual(toLetters("Zoë"), [..."ZOE"]);
+assert.equal(getMatchedPairs("Chloé", "Zoë").remainingCount, 4); // CHLOE vs ZOE: O and E cancel
+assert.deepEqual(toLetters("123 !"), []);
 
 console.log("flamesLogic ok");

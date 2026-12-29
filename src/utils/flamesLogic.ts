@@ -1,4 +1,3 @@
-// Cancel each shared letter once, returning the cancelled indices and what's left.
 export interface MatchData {
   pairs: { ai: number; bj: number; letter: string }[];
   cancelledA: Set<number>;
@@ -8,9 +7,15 @@ export interface MatchData {
   remainingCount: number;
 }
 
+// Accents become plain letters (É -> E); anything that isn't A-Z is dropped.
+export const toLetters = (name: string) => [
+  ...name.normalize("NFD").toUpperCase().replace(/[^A-Z]/g, ""),
+];
+
+// Cancel each shared letter once, returning the cancelled indices and what's left.
 export function getMatchedPairs(n1: string, n2: string): MatchData {
-  const a = [...n1.toUpperCase().replace(/[^A-Z]/g, "")];
-  const b = [...n2.toUpperCase().replace(/[^A-Z]/g, "")];
+  const a = toLetters(n1);
+  const b = toLetters(n2);
   const cancelledA = new Set<number>();
   const cancelledB = new Set<number>();
   const pairs: MatchData["pairs"] = [];
