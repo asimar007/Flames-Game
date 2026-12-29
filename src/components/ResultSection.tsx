@@ -19,10 +19,12 @@ export default function ResultSection({
       globalAudio.play().catch(() => {});
     }
 
-    const t = setTimeout(() => fireConfetti(letter), 400);
+    let stopConfetti = () => {};
+    const t = setTimeout(() => (stopConfetti = fireConfetti(letter)), 400);
 
     return () => {
       clearTimeout(t);
+      stopConfetti();
       if (globalAudio) {
         globalAudio.pause();
         globalAudio.currentTime = 0;

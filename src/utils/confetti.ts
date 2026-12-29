@@ -1,9 +1,9 @@
 import confetti from "canvas-confetti";
 import { RESULTS, type ResultLetter } from "../constants";
 
-export function fireConfetti(letter: ResultLetter) {
-  const emojis = RESULTS[letter]?.confetti;
-  if (!emojis) return;
+// Returns a stop function that ends the bursts and clears the canvas.
+export function fireConfetti(letter: ResultLetter): () => void {
+  const emojis = RESULTS[letter].confetti;
 
   const scalar = 2;
   // Safari chokes on many emoji particles, so mix cheap shapes in to look full.
@@ -11,6 +11,7 @@ export function fireConfetti(letter: ResultLetter) {
   const shapes: confetti.Shape[] = [...emojiShapes, 'circle', 'square'];
 
   const end = Date.now() + 3000;
+  let t: ReturnType<typeof setTimeout>;
 
   (function frame() {
     // Left cannon
@@ -41,7 +42,12 @@ export function fireConfetti(letter: ResultLetter) {
 
     if (Date.now() < end) {
       // 150ms instead of a rAF frame — Safari lags at 16ms.
-      setTimeout(frame, 150);
+      t = setTimeout(frame, 150);
     }
   })();
+
+  return () => {
+    clearTimeout(t);
+    confetti.reset();
+  };
 }
