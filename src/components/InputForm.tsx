@@ -28,15 +28,17 @@ export default function InputForm({
 
   return (
     <div className="animate-[inkFadeIn_0.3s_ease_both]">
-      {fields.map(([label, placeholder, value, setValue, isFirst]) => (
+      {fields.map(([label, placeholder, value, setValue, isFirst], i) => (
         <div key={label} className="mb-4 flex items-baseline gap-2 flex-wrap">
           <label
+            htmlFor={`name-${i}`}
             className="text-lg whitespace-nowrap font-medium"
             style={{ color: "var(--color-ink)" }}
           >
             {label} :
           </label>
           <input
+            id={`name-${i}`}
             className="name-input flex-1 min-w-30 border-0 border-b-2 bg-transparent outline-none transition-colors duration-200 placeholder:font-normal placeholder:normal-case"
             style={{
               fontSize: "var(--fs-input)",
