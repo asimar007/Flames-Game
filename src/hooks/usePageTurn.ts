@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { playPageTurn } from "../utils/audio";
 
 const timing = { duration: 800, fill: "both" } as const;
 
@@ -71,6 +72,7 @@ export function usePageTurn() {
       copy.querySelector(".binding")?.remove();
       copy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
       setOutgoing({ front: copy, height: page.getBoundingClientRect().height });
+      playPageTurn();
     }
     // Keep audio unlocking in the original click/keyboard event.
     changePage();

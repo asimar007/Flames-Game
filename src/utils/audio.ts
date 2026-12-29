@@ -1,4 +1,12 @@
 export const globalAudio = new Audio();
+const paper = new Audio("/Audio/page-turn.wav");
+paper.volume = 0.6;
+
+export function playPageTurn() {
+  if (isMuted) return;
+  paper.currentTime = 0;
+  paper.play().catch(() => {});
+}
 
 let audioUnlocked = false;
 let isMuted = false;
@@ -17,6 +25,7 @@ function getAudioContext(): AudioContext {
 
 export function setMuted(mute: boolean) {
   isMuted = mute;
+  if (mute) paper.pause();
   globalAudio.muted = mute;
   if (mute && !globalAudio.paused) {
     globalAudio.pause();

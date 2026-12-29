@@ -348,7 +348,23 @@ footer svg { width: 1em; }
   position: relative;
   transition: color .25s;
 }
-.letter-row svg {
+.pen-mask { position: absolute; }
+.pen-mask path {
+  stroke-dasharray: 1;
+  animation: write-stroke linear both;
+}
+.written-letter {
+  display: inline-block;
+  width: 1em;
+  line-height: 1;
+  font-style: normal;
+}
+.workspace[inert] .pen-mask path { animation-play-state: paused; }
+@keyframes write-stroke {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.letter-row svg:where(:not(.pen-mask)) {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -384,7 +400,7 @@ footer svg { width: 1em; }
 @keyframes ink-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ink-stroke { from { stroke-dashoffset: var(--path-length, 160); } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .notebook * { animation: none; transition: none; }
+  .notebook *, .notebook .pen-mask path { animation: none; transition: none; }
 }
 
 @media (min-width: 676px) and (min-height: 950px) {

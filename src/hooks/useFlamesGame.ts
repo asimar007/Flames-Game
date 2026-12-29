@@ -9,7 +9,9 @@ import {
 } from "../utils/audio";
 import { FLAMES, type ResultLetter } from "../constants";
 
-export type Phase = "input" | "matching" | "counting" | "eliminating" | "result";
+export type Phase = "input" | "writingNames" | "matching" | "counting" | "writingFlames" | "eliminating" | "result";
+
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Drives the game phases: input, matching, counting, eliminating, result.
 export function useFlamesGame(turning = false) {
@@ -25,6 +27,13 @@ export function useFlamesGame(turning = false) {
   const [resultLetter, setResultLetter] = useState<ResultLetter | null>(null);
 
   const canPlay = toLetters(name1).length > 0 && toLetters(name2).length > 0;
+  const writingNames = phase === "writingNames";
+  const writingFlames = phase === "writingFlames";
+  // Allow a short pen lift between names and cap the wait for long names.
+  const units = writingNames && matchData
+    ? matchData.lettersA.length + matchData.lettersB.length + 1
+    : FLAMES.length;
+  const letterDuration = writingNames || writingFlames ? Math.min(160, 2000 / units) : 0;
 
   const eliminatedSet = new Set(
     elimRevealIdx >= 0 ? elimOrder.slice(0, elimRevealIdx + 1) : [],
@@ -49,8 +58,15 @@ export function useFlamesGame(turning = false) {
     if (!canPlay) return;
     setMatchData(getMatchedPairs(name1, name2));
     setMatchRevealIdx(-1);
-    setPhase("matching");
+    setPhase(prefersReducedMotion() ? "matching" : "writingNames");
   };
+
+  useEffect(() => {
+    if (turning || !letterDuration) return;
+    const next = writingNames ? "matching" : "eliminating";
+    const timer = setTimeout(() => setPhase(next), units * letterDuration);
+    return () => clearTimeout(timer);
+  }, [turning, letterDuration, units, writingNames]);
 
   // Reveal matched letter pairs one by one.
   useEffect(() => {
@@ -96,8 +112,8 @@ export function useFlamesGame(turning = false) {
       setResultLetter(letter);
       preloadAudio(letter);
       setElimRevealIdx(-1);
-      setPhase("eliminating");
-    }, 1600);
+      setPhase(prefersReducedMotion() ? "eliminating" : "writingFlames");
+    }, 800);
     return () => { cancelled = true; clearTimeout(t); };
   }, [phase, matchData]);
 
@@ -151,6 +167,7 @@ export function useFlamesGame(turning = false) {
     setName1,
     setName2,
     phase,
+    letterDuration,
     matchData,
     matchRevealIdx,
     elimHighlight,

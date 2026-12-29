@@ -8,6 +8,7 @@ import ResultSection from "./ResultSection";
 // All game steps: letter matching, remaining count, elimination, result.
 export default function GameSteps({
   phase,
+  letterDuration,
   matchData,
   matchRevealIdx,
   name1,
@@ -18,6 +19,7 @@ export default function GameSteps({
   resultLetter,
 }: {
   phase: Phase;
+  letterDuration: number;
   matchData: MatchData;
   matchRevealIdx: number;
   name1: string;
@@ -27,9 +29,9 @@ export default function GameSteps({
   finalIdx: number;
   resultLetter: ResultLetter | null;
 }) {
-  const showCount =
-    phase === "counting" || phase === "eliminating" || phase === "result";
-  const showElim = phase === "eliminating" || phase === "result";
+  const showElim = phase === "writingFlames" || phase === "eliminating" || phase === "result";
+  const showCount = phase === "counting" || showElim;
+  const nameDuration = phase === "writingNames" ? letterDuration : 0;
 
   return (
     <div className="steps fade-in" aria-live="polite">
@@ -37,17 +39,16 @@ export default function GameSteps({
       <NameRow
         letters={matchData.lettersA}
         cancelled={matchData.cancelledA}
-        revealedUpTo={
-          phase === "matching" ? matchRevealIdx : matchData.cancelledA.size * 2 - 1
-        }
+        letterDuration={nameDuration}
+        revealedUpTo={matchRevealIdx}
         nameIndex={0}
       />
       <NameRow
         letters={matchData.lettersB}
         cancelled={matchData.cancelledB}
-        revealedUpTo={
-          phase === "matching" ? matchRevealIdx : matchData.cancelledA.size * 2 - 1
-        }
+        letterDuration={nameDuration}
+        startIndex={matchData.lettersA.length + 1}
+        revealedUpTo={matchRevealIdx}
         nameIndex={1}
       />
 
@@ -60,6 +61,7 @@ export default function GameSteps({
         <div className="fade-in">
           <h2>Count through FLAMES</h2>
           <FlamesRow
+            letterDuration={letterDuration}
             eliminatedSet={eliminatedSet}
             currentHighlight={phase === "eliminating" ? elimHighlight : -1}
             finalIdx={finalIdx}

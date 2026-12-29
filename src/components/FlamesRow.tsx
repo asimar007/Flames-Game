@@ -1,6 +1,7 @@
 import { FLAMES } from "../constants";
 import type { Phase } from "../hooks/useFlamesGame";
 import PenStrike from "./PenStrike";
+import WrittenLetter from "./WrittenLetter";
 
 // The six FLAMES letters: highlights the counting position, circles the survivor.
 export default function FlamesRow({
@@ -8,11 +9,13 @@ export default function FlamesRow({
   currentHighlight,
   finalIdx,
   phase,
+  letterDuration = 0,
 }: {
   eliminatedSet: Set<number>;
   currentHighlight: number;
   finalIdx: number;
   phase: Phase;
+  letterDuration?: number;
 }) {
   return (
     <div className="letter-row flames">
@@ -26,7 +29,7 @@ export default function FlamesRow({
             key={i}
             className={isEliminated ? "crossed" : isHighlight ? "highlight" : undefined}
           >
-            {ch}
+            <WrittenLetter letter={ch} index={i} duration={letterDuration} />
             {isEliminated && <PenStrike />}
             {isFinal && (
               <svg viewBox="0 0 50 56" aria-hidden="true" fill="none">
