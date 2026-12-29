@@ -17,6 +17,9 @@ export default function NotebookPage({
 }) {
   const notebookRef = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
+  const [today] = useState(() =>
+    new Date().toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" }),
+  );
 
   const toggleMute = () => {
     const nextMute = !isMuted;
@@ -106,11 +109,7 @@ export default function NotebookPage({
           color: "#2563eb",
         }}
       >
-        {new Date().toLocaleDateString("en-US", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        })}
+        {today}
       </div>
 
       {/* Mute Toggle */}
