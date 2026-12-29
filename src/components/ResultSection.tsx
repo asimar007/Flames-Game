@@ -17,78 +17,25 @@ export default function ResultSection({
     globalAudio.volume = 0.7;
     globalAudio.play().catch(() => {});
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let stopConfetti = () => {};
-    const t = setTimeout(() => (stopConfetti = fireConfetti(letter)), 400);
+    const timer = reducedMotion
+      ? undefined
+      : setTimeout(() => (stopConfetti = fireConfetti(letter)), 400);
 
     return () => {
-      clearTimeout(t);
+      clearTimeout(timer);
       stopConfetti();
       globalAudio.pause();
       globalAudio.currentTime = 0;
     };
   }, [letter]);
-  const { name: label, emoji, positive } = RESULTS[letter];
+  const { name: label, emoji } = RESULTS[letter];
 
   return (
-    <div className="mt-2 pl-4 animate-[inkFadeIn_0.6s_ease_both]">
-      <div
-        className="mb-1"
-        style={{
-          fontSize: 18,
-          color: "rgba(40, 50, 80, 0.5)",
-        }}
-      >
-        Answer:
-      </div>
-
-      <div className="flex items-baseline gap-1.5 flex-wrap">
-        <span
-          className="text-xl"
-          style={{ color: "var(--color-ink)" }}
-        >
-          {name1}
-        </span>
-        <span
-          className="text-base"
-          style={{ color: "var(--color-muted)" }}
-        >
-          &amp;
-        </span>
-        <span
-          className="text-xl"
-          style={{ color: "var(--color-ink)" }}
-        >
-          {name2}
-        </span>
-        <span
-          className="text-base"
-          style={{ color: "var(--color-muted)" }}
-        >
-          =
-        </span>
-        <span
-          style={{
-            fontSize: "var(--fs-flames-final)",
-            fontWeight: 700,
-            color: "var(--color-red)",
-            textDecoration: "underline",
-            textDecorationStyle: "wavy",
-            textDecorationColor: "rgba(200, 50, 50, 0.3)",
-            textUnderlineOffset: 4,
-          }}
-        >
-          {label}
-        </span>
-      </div>
-
-      {emoji && (
-        <div
-          className="mt-2 text-xl"
-          style={{ letterSpacing: positive ? 4 : 0 }}
-        >
-          {emoji}
-        </div>
-      )}
+    <div className="answer fade-in">
+      <p>{name1} &amp; {name2}</p>
+      <strong>{label}</strong> {emoji && <span aria-hidden="true">{emoji}</span>}
     </div>
   );
 }

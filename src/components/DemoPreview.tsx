@@ -1,82 +1,71 @@
-import type { CSSProperties } from "react";
+import { useState } from "react";
+import { FLAMES, RESULTS, type ResultLetter } from "../constants";
+import { getMatchedPairs, getFlamesElimination } from "../utils/flamesLogic";
 import NameRow from "./NameRow";
 import FlamesRow from "./FlamesRow";
+import { Arrow, PaperPlane } from "./Doodles";
 
-const font = "var(--font-hand)";
-const ink = "var(--color-ink)";
-const red = "var(--color-red)";
-const muted = "var(--color-muted)";
-
-const stepLabel: CSSProperties = { fontFamily: font, fontSize: 12, color: muted, marginBottom: 4 };
-
-// Sample output card. Uses the real NameRow/FlamesRow so it can't drift from the game.
-export default function DemoPreview() {
+export function LetterKey() {
   return (
-    <div
-      className="mt-6 w-full select-none pointer-events-none"
-      style={{
-        border: "1px dashed rgba(40,50,80,0.15)",
-        borderRadius: 8,
-        padding: "14px 18px",
-        background: "rgba(40,50,80,0.02)",
-        // Scale the shared rows down to sample size.
-        "--fs-name": "21px",
-        "--fs-flames": "21px",
-        "--fs-flames-final": "21px",
-      } as CSSProperties}
-    >
-      {/* Header */}
-      <p
-        style={{
-          ...stepLabel,
-          fontSize: 11,
-          textAlign: "center",
-          letterSpacing: 2,
-          marginBottom: 12,
-          textTransform: "uppercase",
-        }}
-      >
-        ~ sample output ~
-      </p>
+    <dl className="letter-key">
+      {Object.entries(RESULTS).map(([letter, result]) => (
+        <div key={letter}>
+          <dt>{letter}</dt>
+          <dd>{result.name}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
-      {/* Step 1 — ROMEO / JULIET with the shared E cancelled */}
-      <p style={stepLabel}>Step 1) Cancel common letters:</p>
-      <NameRow letters={[..."ROMEO"]} cancelled={new Set([3])} revealedUpTo={Infinity} />
-      <NameRow letters={[..."JULIET"]} cancelled={new Set([4])} revealedUpTo={Infinity} />
+const example = getMatchedPairs("Romeo", "Juliet");
+const { order, finalIdx } = getFlamesElimination(example.remainingCount);
+const exampleAnswer = RESULTS[FLAMES[finalIdx] as ResultLetter].name;
 
-      {/* Step 2 */}
-      <p style={{ ...stepLabel, marginTop: 10, marginBottom: 2 }}>
-        Step 2) Count remaining letters:
-      </p>
-      <div style={{ fontFamily: font, fontSize: 16, color: ink, marginBottom: 10 }}>
-        Remaining ={" "}
-        <span style={{ fontSize: 22, fontWeight: 700, color: red }}>9</span>
+function Example() {
+  return (
+    <div className="example fade-in">
+      <div>
+        <NameRow letters={example.lettersA} cancelled={example.cancelledA} revealedUpTo={Infinity} />
+        <NameRow letters={example.lettersB} cancelled={example.cancelledB} revealedUpTo={Infinity} />
       </div>
-
-      {/* Step 3 — every letter struck but E */}
-      <p style={{ ...stepLabel, marginBottom: 6 }}>Step 3) Count &amp; cancel in FLAMES:</p>
-      <FlamesRow
-        eliminatedSet={new Set([0, 1, 2, 3, 5])}
-        currentHighlight={-1}
-        finalIdx={4}
-        phase="result"
-      />
-
-      {/* Divider */}
-      <hr
-        style={{
-          border: "none",
-          borderTop: "1px dashed rgba(40,50,80,0.15)",
-          margin: "10px 0",
-        }}
-      />
-
-      {/* Answer */}
-      <div style={{ fontFamily: font, textAlign: "center" }}>
-        <span style={{ fontSize: 13, color: muted }}>Answer: </span>
-        <span style={{ fontSize: 17, color: ink }}>ROMEO &amp; JULIET = </span>
-        <span style={{ fontSize: 22, fontWeight: 700, color: red }}>Enemy</span>
+      <div>
+        <p>{example.remainingCount} letters left</p>
+        <FlamesRow eliminatedSet={new Set(order)} currentHighlight={-1} finalIdx={finalIdx} phase="result" />
       </div>
+      <p>Romeo &amp; Juliet = <strong>{exampleAnswer}</strong></p>
     </div>
+  );
+}
+
+export default function DemoPreview() {
+  const [view, setView] = useState<"rules" | "example" | "key">("rules");
+
+  return (
+    <section className="guide" aria-labelledby="guide-title">
+      <div aria-live="polite">
+        <h2 id="guide-title">
+          {view === "rules" ? "How to play" : view === "key" ? "Letter meanings" : "Example"}
+        </h2>
+        {view === "rules" && (
+          <ol className="rules fade-in">
+            <li>Cross out shared letters in pairs.</li>
+            <li>Count the letters left over.</li>
+            <li>Count around FLAMES by that number. Cross out letters until one is left.</li>
+          </ol>
+        )}
+        {view === "example" && <Example />}
+        {view === "key" && <LetterKey />}
+      </div>
+      <div className="guide-links">
+        <button onClick={() => setView(view === "rules" ? "example" : "rules")}>
+          {view === "rules" ? "See example" : "Back to rules"} <Arrow />
+        </button>
+        <button className="key-toggle" onClick={() => setView(view === "key" ? "example" : "key")}>
+          {view === "key" ? "See example" : "Letter meanings"}
+        </button>
+      </div>
+      <PaperPlane />
+    </section>
   );
 }

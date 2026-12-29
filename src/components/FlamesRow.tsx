@@ -15,7 +15,7 @@ export default function FlamesRow({
   phase: Phase;
 }) {
   return (
-    <div className="inline-flex gap-1 py-1 ml-4">
+    <div className="letter-row flames">
       {[...FLAMES].map((ch, i) => {
         const isEliminated = eliminatedSet.has(i);
         const isHighlight = currentHighlight === i && !isEliminated;
@@ -24,46 +24,13 @@ export default function FlamesRow({
         return (
           <span
             key={i}
-            className="relative inline-block transition-all duration-200"
-            style={{
-              fontSize: isFinal ? "var(--fs-flames-final)" : "var(--fs-flames)",
-              fontWeight: 700,
-              color: isEliminated ? "rgba(200, 50, 50, 0.5)" : "var(--color-ink)",
-              letterSpacing: 4,
-              lineHeight: 1.4,
-              background: isHighlight
-                ? "rgba(30, 60, 160, 0.06)"
-                : "transparent",
-              borderRadius: 4,
-              padding: "0 2px",
-            }}
+            className={isEliminated ? "crossed" : isHighlight ? "highlight" : undefined}
           >
             {ch}
-
-            {isEliminated && <PenStrike width={6} height={14} />}
-
+            {isEliminated && <PenStrike />}
             {isFinal && (
-              <svg
-                className="absolute pointer-events-none overflow-visible"
-                style={{
-                  left: -8,
-                  top: -6,
-                  width: "calc(100% + 16px)",
-                  height: "calc(100% + 12px)",
-                }}
-              >
-                <ellipse
-                  cx="50%"
-                  cy="50%"
-                  rx="48%"
-                  ry="46%"
-                  fill="none"
-                  stroke="#c83232"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  className="animate-[penCircle_0.4s_ease-out_forwards]"
-                  style={{ strokeDasharray: 120, strokeDashoffset: 0 }}
-                />
+              <svg viewBox="0 0 50 56" aria-hidden="true" fill="none">
+                <path d="M36 6C12-7-8 32 9 48c20 19 51-24 30-40-6-5-14-5-19-1"/>
               </svg>
             )}
           </span>

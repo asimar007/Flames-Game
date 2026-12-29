@@ -1,7 +1,6 @@
-import type { KeyboardEvent } from "react";
 import DemoPreview from "./DemoPreview";
+import { Arrow } from "./Doodles";
 
-// The two name fields plus the Calculate button.
 export default function InputForm({
   name1,
   name2,
@@ -17,61 +16,42 @@ export default function InputForm({
   canPlay: boolean;
   onSubmit: () => void;
 }) {
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && canPlay) onSubmit();
-  };
-
-  const fields: [string, string, string, (v: string) => void, boolean][] = [
-    ["Your Name", "Enter your name", name1, setName1, true],
-    ["Crush's Name", "Enter crush's name", name2, setName2, false],
+  const fields = [
+    { label: "Your name", value: name1, setValue: setName1 },
+    { label: "Crush’s name", value: name2, setValue: setName2 },
   ];
 
   return (
-    <div className="animate-[inkFadeIn_0.3s_ease_both]">
-      {fields.map(([label, placeholder, value, setValue, isFirst], i) => (
-        <div key={label} className="mb-4 flex items-baseline gap-2 flex-wrap">
-          <label
-            htmlFor={`name-${i}`}
-            className="text-lg whitespace-nowrap font-medium"
-            style={{ color: "var(--color-ink)" }}
-          >
-            {label} :
+    <div className="fade-in">
+      <form className="names" onSubmit={(event) => {
+        event.preventDefault();
+        if (canPlay) onSubmit();
+      }}>
+        {fields.map(({ label, value, setValue }, i) => (
+          <label key={label} className="name-field">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {i === 0 ? (
+                <path d="M16 4c-9-1-9 14-1 13 9-1 9-13 1-13ZM4 28c1-13 23-13 24-1"/>
+              ) : (
+                <path d="M15 28C11 22-3 12 5 6c4-3 9 1 11 7 7-15 18-8 12 1-3 5-10 10-13 14Z"/>
+              )}
+            </svg>
+            <span>{label}</span>
+            <input
+              id={`name-${i}`}
+              placeholder="Write here…"
+              autoComplete="off"
+              spellCheck={false}
+              value={value}
+              onChange={(e) => setValue(e.target.value.toUpperCase())}
+              autoFocus={i === 0}
+            />
           </label>
-          <input
-            id={`name-${i}`}
-            className="name-input flex-1 min-w-30 border-0 border-b-2 bg-transparent outline-none transition-colors duration-200 placeholder:font-normal placeholder:normal-case"
-            style={{
-              fontSize: "var(--fs-input)",
-              textTransform: "uppercase",
-              fontWeight: 600,
-              color: "var(--color-ink)",
-              padding: "2px 4px",
-              letterSpacing: "var(--fs-input-spacing)",
-            }}
-            placeholder={placeholder}
-            value={value}
-            onChange={(e) => setValue(e.target.value.toUpperCase())}
-            onKeyDown={handleKeyDown}
-            autoFocus={isFirst}
-          />
-        </div>
-      ))}
-
-      <button
-        className="block mx-auto mt-5 rounded-md px-9 py-2 tracking-wide cursor-pointer transition-all duration-200 disabled:opacity-25 disabled:cursor-not-allowed hover:enabled:bg-[rgba(26,42,94,0.06)]"
-        style={{
-          fontSize: 19,
-          fontWeight: 700,
-          color: "var(--color-ink)",
-          background: "transparent",
-          border: "1.8px solid var(--color-ink)",
-        }}
-        disabled={!canPlay}
-        onClick={onSubmit}
-      >
-        Calculate →
-      </button>
-
+        ))}
+        <button className="calculate" type="submit" disabled={!canPlay}>
+          Calculate <Arrow />
+        </button>
+      </form>
       <DemoPreview />
     </div>
   );
