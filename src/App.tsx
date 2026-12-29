@@ -1,4 +1,3 @@
-import { useState } from "react";
 import NotebookPage from "./components/NotebookPage";
 import InputForm from "./components/InputForm";
 import GameSteps from "./components/GameSteps";
@@ -6,7 +5,6 @@ import { useFlamesGame } from "./hooks/useFlamesGame";
 
 // Root component. All game logic lives in the useFlamesGame hook.
 export default function App() {
-  const [isMuted, setIsMuted] = useState(false);
   const game = useFlamesGame();
 
   return (
@@ -26,8 +24,6 @@ export default function App() {
       <NotebookPage
         showSave={game.phase === "result"}
         crushName={game.name2.trim()}
-        isMuted={isMuted}
-        setIsMuted={setIsMuted}
       >
         <h1
           className="text-center mb-0.5 tracking-widest"

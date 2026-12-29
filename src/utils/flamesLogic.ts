@@ -1,5 +1,4 @@
 export interface MatchData {
-  pairs: { ai: number; bj: number; letter: string }[];
   cancelledA: Set<number>;
   cancelledB: Set<number>;
   lettersA: string[];
@@ -18,14 +17,12 @@ export function getMatchedPairs(n1: string, n2: string): MatchData {
   const b = toLetters(n2);
   const cancelledA = new Set<number>();
   const cancelledB = new Set<number>();
-  const pairs: MatchData["pairs"] = [];
 
   for (let i = 0; i < a.length; i++) {
     for (let j = 0; j < b.length; j++) {
       if (!cancelledB.has(j) && a[i] === b[j]) {
         cancelledA.add(i);
         cancelledB.add(j);
-        pairs.push({ ai: i, bj: j, letter: a[i] });
         break;
       }
     }
@@ -35,7 +32,6 @@ export function getMatchedPairs(n1: string, n2: string): MatchData {
     a.length - cancelledA.size + (b.length - cancelledB.size);
 
   return {
-    pairs,
     cancelledA,
     cancelledB,
     lettersA: a,

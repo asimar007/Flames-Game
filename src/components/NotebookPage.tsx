@@ -4,19 +4,16 @@ import { setMuted } from "../utils/audio";
 // The ruled-paper container: binding holes, margin line, date stamp, save button.
 export default function NotebookPage({
   children,
-  showSave = false,
-  crushName = "",
-  isMuted = false,
-  setIsMuted = () => {},
+  showSave,
+  crushName,
 }: {
   children: ReactNode;
-  showSave?: boolean;
-  crushName?: string;
-  isMuted?: boolean;
-  setIsMuted?: (muted: boolean) => void;
+  showSave: boolean;
+  crushName: string;
 }) {
   const notebookRef = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [today] = useState(() =>
     new Date().toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" }),
   );

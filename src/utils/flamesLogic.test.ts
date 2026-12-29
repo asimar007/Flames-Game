@@ -12,7 +12,7 @@ assert.equal(m.remainingCount, 9);
 
 // Each letter cancels at most once, and only against an uncancelled partner
 const dup = getMatchedPairs("AAA", "AB");
-assert.equal(dup.pairs.length, 1, "one A on the right cancels exactly one A on the left");
+assert.equal(dup.cancelledA.size, 1, "one A on the right cancels exactly one A on the left");
 assert.equal(dup.remainingCount, 3); // AA left + B right
 
 // Elimination is a Josephus walk: order covers 5 letters, final is the 6th

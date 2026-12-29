@@ -13,11 +13,9 @@ export default function ResultSection({
   name2: string;
 }) {
   useEffect(() => {
-    if (globalAudio) {
-      globalAudio.src = `/Audio/${letter}.mp3`;
-      globalAudio.volume = 0.7;
-      globalAudio.play().catch(() => {});
-    }
+    globalAudio.src = `/Audio/${letter}.mp3`;
+    globalAudio.volume = 0.7;
+    globalAudio.play().catch(() => {});
 
     let stopConfetti = () => {};
     const t = setTimeout(() => (stopConfetti = fireConfetti(letter)), 400);
@@ -25,10 +23,8 @@ export default function ResultSection({
     return () => {
       clearTimeout(t);
       stopConfetti();
-      if (globalAudio) {
-        globalAudio.pause();
-        globalAudio.currentTime = 0;
-      }
+      globalAudio.pause();
+      globalAudio.currentTime = 0;
     };
   }, [letter]);
   const { name: label, emoji, positive } = RESULTS[letter];

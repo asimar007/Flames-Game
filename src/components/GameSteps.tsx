@@ -64,7 +64,7 @@ export default function GameSteps({
         letters={matchData.lettersA}
         cancelled={matchData.cancelledA}
         revealedUpTo={
-          phase === "matching" ? matchRevealIdx : matchData.pairs.length * 2 - 1
+          phase === "matching" ? matchRevealIdx : matchData.cancelledA.size * 2 - 1
         }
         nameIndex={0}
       />
@@ -72,7 +72,7 @@ export default function GameSteps({
         letters={matchData.lettersB}
         cancelled={matchData.cancelledB}
         revealedUpTo={
-          phase === "matching" ? matchRevealIdx : matchData.pairs.length * 2 - 1
+          phase === "matching" ? matchRevealIdx : matchData.cancelledA.size * 2 - 1
         }
         nameIndex={1}
       />

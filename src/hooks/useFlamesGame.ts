@@ -56,7 +56,7 @@ export function useFlamesGame() {
   useEffect(() => {
     if (phase !== "matching" || !matchData) return;
     let cancelled = false;
-    const total = matchData.pairs.length;
+    const total = matchData.cancelledA.size;
 
     if (total === 0) {
       const t = setTimeout(() => { if (!cancelled) setPhase("counting"); }, 600);

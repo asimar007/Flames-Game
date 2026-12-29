@@ -1,11 +1,10 @@
-export const globalAudio = typeof Audio !== "undefined" ? new Audio() : null;
+export const globalAudio = new Audio();
 
 let audioUnlocked = false;
 let isMuted = false;
 
 let audioCtx: AudioContext | null = null;
-function getAudioContext(): AudioContext | null {
-  if (typeof window === "undefined") return null;
+function getAudioContext(): AudioContext {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext ||
       (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext!)();
@@ -18,22 +17,19 @@ function getAudioContext(): AudioContext | null {
 
 export function setMuted(mute: boolean) {
   isMuted = mute;
-  if (globalAudio) {
-    globalAudio.muted = mute;
-    if (mute && !globalAudio.paused) {
-      globalAudio.pause();
-    }
+  globalAudio.muted = mute;
+  if (mute && !globalAudio.paused) {
+    globalAudio.pause();
   }
 }
 
 // Warm the HTTP cache so the result song starts instantly.
 export function preloadAudio(letter: string) {
-  if (typeof Audio === "undefined") return;
   new Audio(`/Audio/${letter}.mp3`).load();
 }
 
 export function unlockAudio() {
-  if (!globalAudio || audioUnlocked) return;
+  if (audioUnlocked) return;
 
   getAudioContext();
 
@@ -41,8 +37,8 @@ export function unlockAudio() {
   // from a user gesture, so play a silent clip here.
   globalAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
   globalAudio.play().then(() => {
-    globalAudio!.pause();
-    globalAudio!.currentTime = 0;
+    globalAudio.pause();
+    globalAudio.currentTime = 0;
     audioUnlocked = true;
   }).catch(() => {});
 }
@@ -51,7 +47,6 @@ export function unlockAudio() {
 function beep(type: OscillatorType, f0: number, f1: number, peak: number, dur: number) {
   if (isMuted) return;
   const ctx = getAudioContext();
-  if (!ctx) return;
   const t = ctx.currentTime;
 
   const osc = ctx.createOscillator();
