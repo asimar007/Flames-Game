@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 /* Caveat, latin subset (U+0020-00FF + common punctuation), WOFF2 files.
+   Block fallback text briefly while the preloaded handwriting decodes.
    html-to-image v2 fetches and embeds url() fonts when saving the PNG.
    To widen glyph coverage: grab Caveat from Google Fonts and re-subset, e.g.
    pyftsubset caveat.ttf --unicodes=<ranges> --flavor=woff2. */
@@ -8,28 +9,28 @@
   font-family: 'Caveat';
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: block;
   src: url(./assets/fonts/caveat-400.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Caveat';
   font-style: normal;
   font-weight: 500;
-  font-display: optional;
+  font-display: block;
   src: url(./assets/fonts/caveat-500.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Caveat';
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: block;
   src: url(./assets/fonts/caveat-600.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Caveat';
   font-style: normal;
   font-weight: 700;
-  font-display: optional;
+  font-display: block;
   src: url(./assets/fonts/caveat-700.woff2) format('woff2');
 }
 

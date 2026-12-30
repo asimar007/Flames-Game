@@ -1,9 +1,14 @@
-export const globalAudio = new Audio();
-const paper = new Audio("/Audio/page-turn.wav");
-paper.volume = 0.6;
+// The build also renders the opening notebook, where no audio API exists.
+let resultAudio: HTMLAudioElement | undefined;
+export function getResultAudio() {
+  return resultAudio ??= new Audio();
+}
+
+const paper = typeof Audio === "undefined" ? null : new Audio("/Audio/page-turn.wav");
 
 export function playPageTurn() {
-  if (isMuted) return;
+  if (isMuted || !paper) return;
+  paper.volume = 0.6;
   paper.currentTime = 0;
   paper.play().catch(() => {});
 }
@@ -25,7 +30,8 @@ function getAudioContext(): AudioContext {
 
 export function setMuted(mute: boolean) {
   isMuted = mute;
-  if (mute) paper.pause();
+  if (mute) paper?.pause();
+  const globalAudio = getResultAudio();
   globalAudio.muted = mute;
   if (mute && !globalAudio.paused) {
     globalAudio.pause();
@@ -41,6 +47,7 @@ export function unlockAudio() {
   if (audioUnlocked) return;
 
   getAudioContext();
+  const globalAudio = getResultAudio();
 
   // iOS/Safari blocks programmatic play() until the element has played once
   // from a user gesture, so play a silent clip here.

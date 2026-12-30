@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { RESULTS, type ResultLetter } from "../constants";
 import { fireConfetti } from "../utils/confetti";
-import { globalAudio } from "../utils/audio";
+import { getResultAudio } from "../utils/audio";
 
 export default function ResultSection({
   letter,
@@ -13,6 +13,7 @@ export default function ResultSection({
   name2: string;
 }) {
   useEffect(() => {
+    const globalAudio = getResultAudio();
     globalAudio.src = `/Audio/${letter}.mp3`;
     globalAudio.volume = 0.7;
     globalAudio.play().catch(() => {});

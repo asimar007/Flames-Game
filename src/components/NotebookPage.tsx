@@ -2,6 +2,14 @@ import { useRef, useState, type ReactNode } from "react";
 import { Heading, SoundIcon } from "./Doodles";
 import { setMuted } from "../utils/audio";
 
+// Write the visitor's local date when the page mounts, not the build date.
+function showToday(element: HTMLTimeElement | null) {
+  if (!element) return;
+  element.textContent = new Date().toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric",
+  });
+}
+
 // The ruled-paper container: binding holes, margin line, date stamp, save button.
 export default function NotebookPage({
   children,
@@ -18,9 +26,6 @@ export default function NotebookPage({
   const [saving, setSaving] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
-  const [today] = useState(() =>
-    new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
-  );
 
   const toggleMute = () => {
     const nextMute = !isMuted;
@@ -61,7 +66,7 @@ export default function NotebookPage({
         {Array.from({ length: 19 }, (_, i) => <i key={i} />)}
       </div>
       <div className="page-top">
-        <span>{today}</span>
+        <time ref={showToday} />
         <button
           onClick={toggleMute}
           className="sound hide-on-save"
