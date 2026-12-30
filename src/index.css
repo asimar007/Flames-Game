@@ -504,3 +504,21 @@ footer svg { width: 1em; }
     #d7ccad40 44%, #65564270 49.7%, #fffcf2 50%,
     #332a2194 50.4%, #4c40374d 55%, #41372918 73%, transparent);
 }
+
+.instructions details {
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 8px 0;
+}
+.instructions summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+.instructions p { margin-top: 10px; }
+.guide [data-inactive="true"] { display: none; }
+@media (scripting: none) {
+  .guide [data-inactive="true"] { display: block; }
+  .guide .rules { max-width: 100%; }
+  .page-top, .names, .guide-links, .plane, .sticky-note { display: none; }
+  .heading { margin-top: var(--line); }
+  .guide .example, .guide .letter-key { min-height: auto; margin-block: 10px; }
+  .instructions { margin-top: var(--line); }
+}
