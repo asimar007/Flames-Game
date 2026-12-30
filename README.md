@@ -2,15 +2,13 @@
 
 > The classic FLAMES love compatibility game — reimagined as an animated notebook experience.
 
-![F.L.A.M.E.S Preview](https://flames.asimsk.site/Meta.jpg)
+![FLAMES notebook game](public/Meta.jpg)
 
-🔗 **Live:** [flames.asimsk.site](https://flames.asimsk.site)
+🔗 **Live:** [flames.asimx.site](https://flames.asimx.site)
 
 ---
 
 ## Overview
-
-![App Preview](https://flames.asimsk.site/preview.jpg)
 
 Enter two names and watch the notebook come alive — letters cancel each other out one by one, the FLAMES count animates, and your result is revealed with confetti and a matching soundtrack.
 
@@ -60,4 +58,4 @@ S.mp3 → Siblings
 
 ## Built by
 
-**Asim** · [Portfolio](https://www.asimsk.site)
+**Asim** · [Portfolio](https://www.asimx.site)

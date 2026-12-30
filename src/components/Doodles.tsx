@@ -2,7 +2,7 @@ export function Heading() {
   return (
     <header className="heading">
       <h1>
-        <span className="sr-only">F.L.A.M.E.S</span>
+        <span className="sr-only">FLAMES Game Online</span>
         <svg viewBox="0 0 466 104" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* Stars and little glints in the margin */}
           <g stroke="currentColor" strokeWidth="2.6">

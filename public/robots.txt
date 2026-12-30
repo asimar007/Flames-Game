@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://flames.asimsk.site/sitemap.xml
+Sitemap: https://flames.asimx.site/sitemap.xml
